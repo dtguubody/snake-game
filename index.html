@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>Snake Game</h1>
+        <div id="player-selection">
+            <label for="numPlayers">Select number of players (1-4):</label>
+            <select id="numPlayers" onchange="startGame()">
+                <option value="1">1 Player</option>
+                <option value="2">2 Players</option>
+                <option value="3">3 Players</option>
+                <option value="4">4 Players</option>
+            </select>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+        <div id="scoreboard"></div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
