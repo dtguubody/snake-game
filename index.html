@@ -1,26 +1,83 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snake Game</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>可爱贪吃蛇 — 本地多人</title>
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="game-container">
-        <h1>Snake Game</h1>
-        <div id="player-selection">
-            <label for="numPlayers">Select number of players (1-4):</label>
-            <select id="numPlayers" onchange="startGame()">
-                <option value="1">1 Player</option>
-                <option value="2">2 Players</option>
-                <option value="3">3 Players</option>
-                <option value="4">4 Players</option>
-            </select>
-        </div>
-        <canvas id="gameCanvas"></canvas>
-        <div id="scoreboard"></div>
+<div class="container">
+  <header class="topbar">
+    <h1>🍭 可爱贪吃蛇</h1>
+    <div class="top-actions">
+      <button id="fullscreenBtn" title="全屏 (F)">⛶ 全屏</button>
     </div>
-    <script src="game.js"></script>
+  </header>
+
+  <section class="setup">
+    <div class="setup-left">
+      <div class="row">
+        <label>玩家数：
+          <select id="numPlayers">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </label>
+        <label>模式：
+          <select id="mode">
+            <option value="elimination">淘汰赛（最后存活获胜）</option>
+            <option value="points">积分赛（先到分数获胜）</option>
+          </select>
+        </label>
+        <label id="targetLabel">目标分数：
+          <input type="number" id="targetScore" min="1" value="5" />
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="startBtn" class="big">开始游戏 ▶</button>
+        <button id="resetBtn">重置设置</button>
+      </div>
+
+      <div class="hints">
+        <p>提示：多人在同一键盘上操作已预设键位；也可为每位玩家分配手柄（按分配按钮，然后在手柄上按任意键）。</p>
+        <p>快捷键：F = 全屏，Enter = 开始/继续，Esc = 退出全屏/关闭弹窗。</p>
+      </div>
+    </div>
+
+    <div class="players-config" id="playersConfig">
+      <!-- Players config cards will be injected here -->
+    </div>
+  </section>
+
+  <main class="game-area">
+    <canvas id="gameCanvas" width="720" height="540"></canvas>
+    <aside class="hud">
+      <div id="scoreboard" class="scoreboard"></div>
+      <div id="leaderboard" class="leaderboard"></div>
+    </aside>
+  </main>
+
+  <div id="footer">
+    <small>制作：AI + 你。喜欢的话可以把项目上传到 Netlify 直接部署。</small>
+  </div>
+</div>
+
+<!-- Overlay / modal -->
+<div id="overlay" class="overlay hidden">
+  <div class="overlay-card" id="overlayCard">
+    <h2 id="overlayTitle">游戏结束</h2>
+    <div id="overlayBody"></div>
+    <div class="overlay-actions">
+      <button id="restartBtn">再来一局</button>
+      <button id="backToMenuBtn">返回设置</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js" defer></script>
 </body>
 </html>
